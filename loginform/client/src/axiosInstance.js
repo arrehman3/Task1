@@ -1,0 +1,33 @@
+import axios from 'axios';
+
+const axiosInstance = axios.create({
+    baseURL: 'http://localhost:3000',
+    withCredentials: true, 
+});
+
+axiosInstance.interceptors.response.use(
+    (response) => response,
+    async (error) => {
+        const originalRequest = error.config;
+
+        if (error.response?.status === 403 && !originalRequest._retry) {
+            originalRequest._retry = true;
+
+            try {
+                
+                await axios.post('http://localhost:3000/refresh', {}, {
+                    withCredentials: true
+                });
+
+                
+                return axiosInstance(originalRequest);
+            } catch (err) {
+                console.log('Refresh token failed', err);
+                window.location.href = '/login';
+            }
+        }
+        return Promise.reject(error);
+    }
+);
+
+export default axiosInstance;

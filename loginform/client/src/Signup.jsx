@@ -25,66 +25,159 @@ function Signup() {
   return (
     <div
       style={{
-        maxWidth: 400,
-        margin: "50px auto",
-        padding: 24,
-        border: "1px solid #ccc",
-        borderRadius: 8,
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        padding: "20px",
       }}
     >
-      <h2>Sign Up</h2>
-      <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: 12 }}>
-          <label>Name</label>
-          <input
-            type="text"
-            name="name"
-            value={form.name}
-            onChange={handleChange}
-            required
-            style={{ width: "100%", padding: 8, marginTop: 4 }}
-          />
-        </div>
-        <div style={{ marginBottom: 12 }}>
-          <label>Email</label>
-          <input
-            type="email"
-            name="email"
-            value={form.email}
-            onChange={handleChange}
-            required
-            style={{ width: "100%", padding: 8, marginTop: 4 }}
-          />
-        </div>
-        <div style={{ marginBottom: 16 }}>
-          <label>Password</label>
-          <input
-            type="password"
-            name="password"
-            value={form.password}
-            onChange={handleChange}
-            required
-            style={{ width: "100%", padding: 8, marginTop: 4 }}
-          />
-        </div>
-        <button type="submit" style={{ width: "100%", padding: 10 }}>
-          Register
-        </button>
-      </form>
-      <div style={{ marginTop: 16, textAlign: "center" }}>
-        Already have an account?{" "}
-        <button
+      <div
+        style={{
+          maxWidth: 400,
+          width: "100%",
+          background: "white",
+          padding: "32px",
+          borderRadius: "12px",
+          boxShadow: "0 10px 25px rgba(0, 0, 0, 0.1)",
+        }}
+      >
+        <h2
           style={{
-            background: "none",
-            border: "none",
-            color: "#007bff",
-            textDecoration: "underline",
-            cursor: "pointer",
-            padding: 0,
+            textAlign: "center",
+            marginBottom: "24px",
+            color: "#333",
+            fontSize: "28px",
           }}
         >
-          <Link to="/login">Login</Link>
-        </button>
+          Sign Up
+        </h2>
+        <form onSubmit={handleSubmit}>
+          <div style={{ marginBottom: "20px" }}>
+            <label
+              style={{
+                display: "block",
+                marginBottom: "8px",
+                fontWeight: "500",
+                color: "#555",
+              }}
+            >
+              Name
+            </label>
+            <input
+              type="text"
+              name="name"
+              value={form.name}
+              onChange={handleChange}
+              required
+              style={{
+                width: "100%",
+                padding: "12px 16px",
+                border: "2px solid #e1e5e9",
+                borderRadius: "8px",
+                fontSize: "16px",
+                transition: "border-color 0.2s ease",
+              }}
+              onFocus={(e) => (e.target.style.borderColor = "#667eea")}
+              onBlur={(e) => (e.target.style.borderColor = "#e1e5e9")}
+            />
+          </div>
+          <div style={{ marginBottom: "20px" }}>
+            <label
+              style={{
+                display: "block",
+                marginBottom: "8px",
+                fontWeight: "500",
+                color: "#555",
+              }}
+            >
+              Email
+            </label>
+            <input
+              type="email"
+              name="email"
+              value={form.email}
+              onChange={handleChange}
+              required
+              style={{
+                width: "100%",
+                padding: "12px 16px",
+                border: "2px solid #e1e5e9",
+                borderRadius: "8px",
+                fontSize: "16px",
+                transition: "border-color 0.2s ease",
+              }}
+              onFocus={(e) => (e.target.style.borderColor = "#667eea")}
+              onBlur={(e) => (e.target.style.borderColor = "#e1e5e9")}
+            />
+          </div>
+          <div style={{ marginBottom: "24px" }}>
+            <label
+              style={{
+                display: "block",
+                marginBottom: "8px",
+                fontWeight: "500",
+                color: "#555",
+              }}
+            >
+              Password
+            </label>
+            <input
+              type="password"
+              name="password"
+              value={form.password}
+              onChange={handleChange}
+              required
+              style={{
+                width: "100%",
+                padding: "12px 16px",
+                border: "2px solid #e1e5e9",
+                borderRadius: "8px",
+                fontSize: "16px",
+                transition: "border-color 0.2s ease",
+              }}
+              onFocus={(e) => (e.target.style.borderColor = "#667eea")}
+              onBlur={(e) => (e.target.style.borderColor = "#e1e5e9")}
+            />
+          </div>
+          <button
+            type="submit"
+            style={{
+              width: "100%",
+              padding: "14px 24px",
+              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+              color: "white",
+              border: "none",
+              borderRadius: "8px",
+              fontSize: "16px",
+              fontWeight: "600",
+              cursor: "pointer",
+              transition: "transform 0.2s ease",
+            }}
+            onMouseEnter={(e) =>
+              (e.target.style.transform = "translateY(-2px)")
+            }
+            onMouseLeave={(e) => (e.target.style.transform = "translateY(0)")}
+          >
+            Register
+          </button>
+        </form>
+        <div style={{ marginTop: "24px", textAlign: "center" }}>
+          Already have an account?{" "}
+          <Link
+            to="/login"
+            style={{
+              color: "#667eea",
+              textDecoration: "none",
+              fontWeight: "500",
+            }}
+            onMouseEnter={(e) => (e.target.style.textDecoration = "underline")}
+            onMouseLeave={(e) => (e.target.style.textDecoration = "none")}
+          >
+            Login
+          </Link>
+        </div>
       </div>
     </div>
   );
